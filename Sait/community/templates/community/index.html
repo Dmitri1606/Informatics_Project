@@ -1,0 +1,32 @@
+{% extends 'community/base.html' %}
+{% block content %}
+    <h1>Темы форума</h1>
+
+    <!-- Форма поиска (Pico стилизует автоматически) -->
+    <form method="get" action="{% url 'index' %}" role="search" style="display: flex; gap: 0.5rem; margin-bottom: 2rem;">
+        <input type="search" name="q" placeholder="Поиск по темам и сообщениям..." value="{{ query|default:'' }}">
+        <button type="submit">Искать</button>
+    </form>
+
+    {% if query %}
+        <p>Результаты поиска по запросу «{{ query }}»:</p>
+    {% endif %}
+
+    <p>
+        <a href="{% url 'create_topic' %}" role="button">Создать новую тему</a>
+    </p>
+
+    <!-- Список тем в карточке -->
+    <article>
+        <ul>
+            {% for topic in topics %}
+                <li>
+                    <a href="{% url 'topic_detail' topic.id %}">{{ topic.title }}</a>
+                    <p>{{ topic.description|truncatechars:80 }}</p>
+                </li>
+            {% empty %}
+                <li>Пока нет ни одной темы. <a href="{% url 'create_topic' %}">Создайте первую</a></li>
+            {% endfor %}
+        </ul>
+    </article>
+{% endblock %}

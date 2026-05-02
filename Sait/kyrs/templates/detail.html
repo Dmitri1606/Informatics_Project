@@ -1,0 +1,17 @@
+<!-- templates/kyrs/detail.html -->
+{% extends "base.html" %}
+
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+    <article>
+        <h1>{{ course.title }}</h1>
+        <p><strong>Описание:</strong></p>
+        <p>{{ course.description }}</p>
+
+        <footer style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <a href="{% url 'recommendations' %}">Посмотреть рекомендации</a>
+            <a href="{% url 'search' %}">← Вернуться к поиску</a>
+        </footer>
+    </article>
+{% endblock %}

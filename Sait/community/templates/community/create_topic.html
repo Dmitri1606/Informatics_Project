@@ -1,0 +1,14 @@
+{% extends 'community/base.html' %}
+{% block content %}
+    <article>
+        <h1>Создать тему</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Создать тему</button>
+        </form>
+        <footer>
+            <a href="{% url 'index' %}">← На главную</a>
+        </footer>
+    </article>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'community/base.html' %}
+{% block content %}
+    <p><a href="{% url 'index' %}">← На главную</a></p>
+
+    <article>
+        <h1>{{ topic.title }}</h1>
+        <p>{{ topic.description }}</p>
+    </article>
+
+    <h2>Сообщения</h2>
+    {% for comment in comments %}
+        <article style="margin-bottom: 1rem;">
+            <strong>{{ comment.author }}</strong> <small>({{ comment.created_at|date:"d.m.Y H:i" }})</small>
+            <p>{{ comment.text }}</p>
+        </article>
+    {% empty %}
+        <p>Пока нет сообщений. Будьте первым!</p>
+    {% endfor %}
+
+    <article>
+        <h3>Добавить сообщение</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Отправить</button>
+        </form>
+    </article>
+{% endblock %}

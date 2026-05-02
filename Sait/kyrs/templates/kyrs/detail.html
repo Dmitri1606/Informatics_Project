@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+    <article>
+        <h1>{{ course.title }}</h1>
+        <p>{{ course.description }}</p>
+        <p>{{ course.content }}</p>
+        <p><strong>Автор:</strong> {{ course.author.full_name }}</p>
+        <footer>
+            <a href="{% url 'search' %}">← Назад к поиску</a>
+        </footer>
+    </article>
+{% endblock %}

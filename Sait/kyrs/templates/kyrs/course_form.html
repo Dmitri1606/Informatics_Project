@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Создать курс{% endblock %}
+
+{% block content %}
+    <article>
+        <h1>Создание нового курса</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Сохранить курс</button>
+        </form>
+        <footer>
+            <a href="{% url 'search' %}">Отмена</a>
+        </footer>
+    </article>
+{% endblock %}

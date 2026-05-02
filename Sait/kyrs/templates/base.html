@@ -1,0 +1,46 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <header class="navbar">
+        <nav class="nav-links">
+            <a href="http://127.0.0.1:8000/profile/">Профиль</a>
+            <a href="http://127.0.0.1:8000/courses">Курсы</a>
+            <a href="http://127.0.0.1:8000/community">Сообщество</a>
+        </nav>
+    </header>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Поиск курсов{% endblock %}</title>
+
+    <!-- Pico.css -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+    <style>
+        /* Минимальные правки, которые не даёт Pico */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.9em;
+            color: var(--pico-muted-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка с заголовком и стандартной кнопкой -->
+        <header>
+            <h1>УникумКурс</h1>
+            <a href="{% url 'recommendations' %}" role="button" class="secondary" style="margin-top: 1rem;">
+                Рекомендации
+            </a>
+        </header>
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

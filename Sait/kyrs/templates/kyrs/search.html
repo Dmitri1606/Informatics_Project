@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск курсов{% endblock %}
+
+{% block content %}
+    <!-- Форма поиска в стандартном стиле Pico -->
+    <form method="get" action="." role="search" style="display: flex; gap: 0.5rem; margin-bottom: 2rem; justify-content: center;">
+        <input type="search" name="q" placeholder="Введите название курса..." value="{{ query }}" autofocus>
+        <button type="submit">Найти</button>
+    </form>
+
+    {% if results %}
+        <article>
+            <h2>Найдено ({{ results|length }})</h2>
+            <ul>
+            {% for course in results %}
+                <li><a href="{% url 'detail' course.id %}">{{ course.title }}</a></li>
+            {% endfor %}
+            </ul>
+        </article>
+    {% elif query %}
+        <article>
+            <p>К сожалению, по запросу «<strong>{{ query }}</strong>» ничего не найдено.</p>
+            <a href="{% url 'search' %}">← Попробовать снова</a>
+        </article>
+    {% endif %}
+    {% if request.user.is_authenticated %}
+     {% if user.role == 'teacher' %}
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{% url 'course_create' %}" role="button"> Создать курс</a>
+        </div>
+    {% endif %}
+    {% endif %}
+{% endblock %}
